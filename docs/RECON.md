@@ -115,7 +115,7 @@ Source-code cross-checks:
 - `ISystemContract.sol`: https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/interfaces/ISystemContract.sol
 - `IReactive.sol`: https://github.com/Reactive-Network/reactive-lib-omni/blob/master/src/interfaces/IReactive.sol
 
-Note: the live docs show `react(LogRecord memory log_)` while `reactive-lib-omni`'s `IReactive` declares `react(LogRecord calldata log_)`. Both are shown in official sources; this needs a compile check, not a guess.
+Discrepancy resolved in M2: `CrashBreaker.react(LogRecord calldata log_)` matches the installed `reactive-lib-omni` `IReactive` declaration. The live docs' `memory` snippet is not used.
 
 ## Legacy pattern (matches the task prompt and the official test library)
 
@@ -142,7 +142,7 @@ However, its mocks are **legacy-only**:
 
 Sources: https://dev.reactive.network/legacy/testing and https://github.com/Reactive-Network/reactive-test-lib
 
-Consequence: the task's requirement to use this library for the full-loop test is directly compatible with the legacy pattern, but **not** with the current Omni callback path without extra Omni-compatible mocks.
+Consequence: `reactive-test-lib` is not used. M2's full local loop uses an Omni-compatible system-contract mock etched at `0x8888888888888888888888888888888888888888`, verifies the `requestCallbackV_1_0` call, then simulates the destination callback from the current Base Sepolia proxy address.
 
 ## Decisions
 
