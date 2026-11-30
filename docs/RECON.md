@@ -144,7 +144,7 @@ Sources: https://dev.reactive.network/legacy/testing and https://github.com/Reac
 
 Consequence: the task's requirement to use this library for the full-loop test is directly compatible with the legacy pattern, but **not** with the current Omni callback path without extra Omni-compatible mocks.
 
-## Decisions required before M1
+## Decisions
 
-1. **Protocol version.** The task prompt specifies the legacy `emit Callback` / `vmOnly` / RVM-ID design, while the live docs say new contracts should use Omni `SYSTEM.requestCallbackV_1_0` / `onlySystem` / reactive-contract injection. The event is explicitly an Omni buildathon. My recommendation: use **Omni**, accept that `reactive-test-lib` needs a small Omni-compatible harness, and keep the legacy proxy address out of the project. Alternative: use **legacy**, which matches the prompt and test library exactly, but relies on deprecated callbacks and the legacy proxy. Need human choice.
-2. **Re-arming.** Option 1: subscribe to the vault's `Resumed` event and re-arm automatically (stronger Integration story, more reactive logic). Option 2: re-arm when price recovers above the pre-crash price (simpler, but needs a stored pre-crash price and a defined recovery rule). My recommendation: **Option 1** if the protocol choice permits a second subscription. Need human choice.
+1. **Protocol version — RESOLVED (2026-11-30): Omni.** Use `SYSTEM.requestCallbackV_1_0`, `onlySystem`, and the current Base Sepolia callback proxy `0x476F44b11F5C942c58f4c8E3d0300E5710743585`. `reactive-test-lib` needs a small Omni-compatible harness because its mocks are legacy-only. The legacy proxy address stays out of the project.
+2. **Re-arming — PENDING.** Option 1: subscribe to the vault's `Resumed` event and re-arm automatically (stronger Integration story, more reactive logic). Option 2: re-arm when price recovers above the pre-crash price (simpler, but needs a stored pre-crash price and a defined recovery rule). My recommendation: **Option 1**. Need human choice before implementing `CrashBreaker`.
