@@ -18,7 +18,7 @@ emits PriceUpdated        react() checks rule       pause() via callback
 ## Milestones
 
 - [x] **M0 — Skeleton + reconnaissance**: Foundry project, `.gitignore`, `.env.example`, stub `Makefile`, `docs/RECON.md`.
-- [ ] **M1 — Origin and destination contracts**: `PriceFeed`, `GuardedVault`, unit tests.
+- [x] **M1 — Origin and destination contracts**: `PriceFeed`, `GuardedVault`, unit tests.
 - [ ] **M2 — Reactive contract**: subscription, `react()`, Rule 1 threshold tests, full local loop.
 - [ ] **M3 — On-chain gate**: deploy to Base Sepolia + Lasna and demonstrate one full loop with tx hashes.
 - [ ] **M4 — Re-arming**: implement the human-selected option and test it.
