@@ -52,6 +52,25 @@ forge fmt
 
 Copy `.env.example` to `.env` and fill it in. Never commit `.env`.
 
+## M3 preparation
+
+Deployment scripts exist but are not executed automatically. Fill `.env`, export it, then run in order:
+
+```bash
+set -a; source .env; set +a
+make predict
+make deploy-price-feed
+make deploy-vault
+make deploy-breaker
+make fund-callback
+make fund-reactive
+make demo-crash
+```
+
+`make predict` prints the CREATE addresses for the next vault and reactive deployments. Put them in `VAULT_ADDR` and `REACTIVE_CONTRACT_ADDR` before deploying those contracts. Keep `ORIGIN_PRIVATE_KEY` separate from `DESTINATION_PRIVATE_KEY` so the predicted vault nonce stays valid.
+
+M3 stays unchecked until deployed addresses and full-loop tx hashes are recorded below.
+
 ## Later
 
 - Rule 2: cumulative drop over N updates.

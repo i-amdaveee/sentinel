@@ -1,4 +1,4 @@
-.PHONY: build test fmt deploy-origin deploy-reactive demo-crash demo-resume
+.PHONY: build test fmt predict deploy-price-feed deploy-vault deploy-breaker fund-callback fund-reactive demo-crash
 
 build:
 	forge build
@@ -9,14 +9,23 @@ test:
 fmt:
 	forge fmt
 
-deploy-origin:
-	@echo "TODO: implement after M4"
+predict:
+	forge script script/PredictAddresses.s.sol
 
-deploy-reactive:
-	@echo "TODO: implement after M4"
+deploy-price-feed:
+	forge script script/DeployPriceFeed.s.sol --rpc-url $$BASE_SEPOLIA_RPC_URL --broadcast
+
+deploy-vault:
+	forge script script/DeployGuardedVault.s.sol --rpc-url $$BASE_SEPOLIA_RPC_URL --broadcast
+
+deploy-breaker:
+	forge script script/DeployCrashBreaker.s.sol --rpc-url $$REACTIVE_RPC_URL --broadcast
+
+fund-callback:
+	forge script script/FundCallbackProxy.s.sol --rpc-url $$BASE_SEPOLIA_RPC_URL --broadcast
+
+fund-reactive:
+	forge script script/FundReactive.s.sol --rpc-url $$REACTIVE_RPC_URL --broadcast
 
 demo-crash:
-	@echo "TODO: implement after M6"
-
-demo-resume:
-	@echo "TODO: implement after M6"
+	forge script script/TriggerCrash.s.sol --rpc-url $$BASE_SEPOLIA_RPC_URL --broadcast
