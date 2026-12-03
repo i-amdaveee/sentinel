@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #000000;
+  --surface: #141414;
+  --surface2: #2B2B2B;
+  --primary: #1951fc;
+  --primary-dark: #03195b;
+  --primary-light: #cbe9fd;
+  --accent: #00638E;
+  --text: #ffffff;
+  --muted: #5B88B2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #141414; }
+::-webkit-scrollbar-thumb { background: #1951fc44; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #1951fc88; }
+
+/* RainbowKit overrides */
+[data-rk] {
+  --rk-colors-accentColor: #1951fc !important;
+  --rk-colors-accentColorForeground: white !important;
+  --rk-colors-connectButtonBackground: #141414 !important;
+  --rk-colors-connectButtonText: white !important;
+  --rk-radii-connectButton: 12px !important;
+}
+
+/* Glass card */
+.glass {
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(25, 81, 252, 0.15);
+}
+
+/* Blue glow effect */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(25, 81, 252, 0.25), 0 0 40px rgba(25, 81, 252, 0.1);
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  border-radius: 16px;
+  background: #141414;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #1951fc44, #00638E44, #1951fc22);
+  z-index: -1;
+}
+
+/* Status pulse */
+.pulse-green {
+  animation: pulseGreen 2s ease-in-out infinite;
+}
+.pulse-red {
+  animation: pulseRed 1.5s ease-in-out infinite;
+}
+@keyframes pulseGreen {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+}
+@keyframes pulseRed {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+}
+
+/* Number ticker animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.count-up { animation: countUp 0.3s ease-out; }
+
+/* Mobile tap feedback */
+@media (hover: none) {
+  button:active { opacity: 0.75; transform: scale(0.98); }
+}
