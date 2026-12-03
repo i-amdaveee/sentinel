@@ -12,6 +12,7 @@ contract CrashBreaker is AbstractReactive {
     uint64 public constant MIN_CALLBACK_GAS = 100_000;
     uint64 public constant MAX_CALLBACK_GAS = 900_000;
     bytes32 public constant PRICE_UPDATED_TOPIC = keccak256("PriceUpdated(uint256,uint256)");
+    bytes32 public constant RESUMED_TOPIC = keccak256("Resumed()");
 
     address public immutable priceFeed;
     address public immutable vault;
@@ -19,9 +20,11 @@ contract CrashBreaker is AbstractReactive {
     uint64 public immutable callbackGasLimit;
 
     uint256 public lastPrice;
+    bool public armed;
 
     event PriceRecorded(uint256 price);
     event RuleTriggered(uint256 previousPrice, uint256 newPrice, uint256 threshold);
+    event Rearmed();
 
     error InvalidPriceFeed();
     error InvalidVault();
@@ -43,6 +46,7 @@ contract CrashBreaker is AbstractReactive {
         dropBps = dropBps_;
         callbackGasLimit = callbackGasLimit_;
         lastPrice = initialPrice_;
+        armed = true;
 
         SYSTEM.subscribe(
             BASE_SEPOLIA_CHAIN_ID,
@@ -52,12 +56,29 @@ contract CrashBreaker is AbstractReactive {
             REACTIVE_IGNORE,
             REACTIVE_IGNORE
         );
+
+        SYSTEM.subscribe(
+            BASE_SEPOLIA_CHAIN_ID,
+            vault_,
+            uint256(RESUMED_TOPIC),
+            REACTIVE_IGNORE,
+            REACTIVE_IGNORE,
+            REACTIVE_IGNORE
+        );
     }
 
     function react(IReactive.LogRecord calldata log_) external onlySystem {
         if (log_.chainId != BASE_SEPOLIA_CHAIN_ID) return;
+
+        if (log_.contractAddress == vault && log_.topic0 == uint256(RESUMED_TOPIC)) {
+            armed = true;
+            emit Rearmed();
+            return;
+        }
+
         if (log_.contractAddress != priceFeed) return;
         if (log_.topic0 != uint256(PRICE_UPDATED_TOPIC)) return;
+        if (!armed) return;
 
         uint256 newPrice = abi.decode(log_.data, (uint256));
         uint256 previousPrice = lastPrice;
@@ -69,6 +90,7 @@ contract CrashBreaker is AbstractReactive {
         uint256 threshold = Math.mulDiv(previousPrice, BPS - dropBps, BPS);
         if (newPrice > threshold) return;
 
+        armed = false;
         bytes memory payload =
             abi.encodeWithSignature("pause(address,uint256,uint256)", address(0), previousPrice, newPrice);
 

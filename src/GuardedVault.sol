@@ -51,7 +51,6 @@ contract GuardedVault is AbstractCallback, Ownable, ReentrancyGuard {
     }
 
     function withdraw(uint256 amount_) external nonReentrant {
-        if (paused) revert VaultPaused();
         if (amount_ == 0) revert ZeroAmount();
         uint256 available = balanceOf[msg.sender];
         if (available < amount_) revert InsufficientBalance(available, amount_);
