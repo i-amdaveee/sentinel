@@ -1,50 +1,81 @@
 "use client";
 
-import { SentinelLogo } from "./Logo";
-import { Shield, Eye, Zap } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Eye, ShieldCheck, Zap } from "lucide-react";
+import { GuardianRadar } from "./GuardianRadar";
+
+const FEATURES = [
+  { icon: Eye, label: "Always watching", sub: "24 / 7" },
+  { icon: Zap, label: "Same-block reaction", sub: "Reactive" },
+  { icon: ShieldCheck, label: "Exits stay open", sub: "Withdrawals" },
+];
 
 export function HeroSection() {
   return (
-    <div className="relative mb-8 overflow-hidden rounded-2xl border border-blue-mid/20 bg-gradient-to-br from-blue-deep/40 via-noir to-noir px-6 py-8 sm:px-10 sm:py-10">
-      {/* Background glow */}
-      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-mid/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-10 -left-10 h-48 w-48 rounded-full bg-dark-azure/10 blur-3xl" />
-
-      <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="mb-3 flex items-center gap-3">
-            <SentinelLogo size={48} className="animate-float" />
-            <div>
-              <h1 className="text-2xl font-bold tracking-wide text-white sm:text-3xl">
-                Sentinel
-              </h1>
-              <p className="text-xs font-medium text-blue-light/70 tracking-widest uppercase">
-                Flash-Crash Circuit Breaker
-              </p>
-            </div>
+    <section className="relative">
+      <div className="grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="status-ping bg-mint" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-mint" />
+            </span>
+            <span className="mono text-[10px] uppercase tracking-[0.2em] text-muted">
+              Autonomous defense · Live on Base Sepolia
+            </span>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-ocean">
-            A reactive on-chain guardian that watches the price feed and automatically pauses the vault when a flash crash is detected — powered by the Reactive Network.
-          </p>
-        </div>
 
-        {/* Feature pills */}
-        <div className="flex flex-wrap gap-2 sm:flex-col sm:items-end">
-          {[
-            { icon: Eye, label: "Always watching" },
-            { icon: Shield, label: "Auto circuit break" },
-            { icon: Zap, label: "Reactive Network" },
-          ].map(({ icon: Icon, label }) => (
-            <div
-              key={label}
-              className="flex items-center gap-2 rounded-full border border-blue-mid/20 bg-blue-deep/20 px-3 py-1.5 text-xs font-medium text-blue-light"
-            >
-              <Icon size={12} />
-              {label}
-            </div>
-          ))}
-        </div>
+          <h1 className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.03] tracking-tight text-mist sm:text-5xl lg:text-[3.5rem]">
+            The vault that
+            <br />
+            <span className="text-gradient">defends itself.</span>
+          </h1>
+
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-[15px]">
+            Sentinel is an on-chain guardian that watches the price feed and trips the
+            circuit the instant a flash crash is detected. No keeper, no bot, no human in
+            the loop.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#control" className="btn btn-primary">
+              Open control deck
+              <ArrowRight size={15} />
+            </a>
+            <a href="#contracts" className="btn btn-ghost">
+              View contracts
+            </a>
+          </div>
+
+          <div className="mt-9 grid max-w-lg grid-cols-1 gap-4 sm:grid-cols-3">
+            {FEATURES.map(({ icon: Icon, label, sub }) => (
+              <div key={label} className="flex items-start gap-2.5">
+                <div className="rounded-lg border border-white/[0.08] bg-white/[0.03] p-1.5 text-accent">
+                  <Icon size={14} />
+                </div>
+                <div>
+                  <p className="text-xs font-medium text-mist">{label}</p>
+                  <p className="mono mt-0.5 text-[9px] uppercase tracking-[0.16em] text-faint">
+                    {sub}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.12, ease: "easeOut" }}
+        >
+          <GuardianRadar />
+        </motion.div>
       </div>
-    </div>
+    </section>
   );
 }
