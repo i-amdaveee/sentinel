@@ -2,7 +2,7 @@
 pragma solidity ^0.8.29;
 
 import {Script, console} from "forge-std/Script.sol";
-import {CrashBreaker} from "../src/CrashBreaker.sol";
+import {CrashBreaker} from "../contract/CrashBreaker.sol";
 
 contract DeployCrashBreaker is Script {
     function run() external returns (CrashBreaker breaker) {

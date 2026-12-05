@@ -3,7 +3,7 @@ pragma solidity ^0.8.29;
 
 import {Script, console} from "forge-std/Script.sol";
 import {IPayable} from "@reactive/interfaces/IPayable.sol";
-import {GuardedVault} from "../src/GuardedVault.sol";
+import {GuardedVault} from "../contract/GuardedVault.sol";
 
 contract DeployGuardedVault is Script {
     function run() external returns (GuardedVault vault) {

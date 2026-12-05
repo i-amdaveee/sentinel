@@ -8,9 +8,9 @@ import {IReactive} from "@reactive/interfaces/IReactive.sol";
 import {ISystemContract} from "@reactive/interfaces/ISystemContract.sol";
 import {ISubscriptionService} from "@reactive/interfaces/ISubscriptionService.sol";
 import {IPayable} from "@reactive/interfaces/IPayable.sol";
-import {CrashBreaker} from "../src/CrashBreaker.sol";
-import {GuardedVault} from "../src/GuardedVault.sol";
-import {PriceFeed} from "../src/PriceFeed.sol";
+import {CrashBreaker} from "../contract/CrashBreaker.sol";
+import {GuardedVault} from "../contract/GuardedVault.sol";
+import {PriceFeed} from "../contract/PriceFeed.sol";
 
 contract SystemContractMock {
     receive() external payable {}

@@ -4,7 +4,7 @@ pragma solidity ^0.8.29;
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {Test} from "forge-std/Test.sol";
-import {PriceFeed} from "../src/PriceFeed.sol";
+import {PriceFeed} from "../contract/PriceFeed.sol";
 
 contract PriceFeedTest is Test {
     uint256 internal constant BPS = 10_000;

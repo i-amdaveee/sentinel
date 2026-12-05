@@ -6,7 +6,7 @@ import {Test} from "forge-std/Test.sol";
 import {AbstractCallback} from "@reactive/base/AbstractCallback.sol";
 import {AbstractPayer} from "@reactive/base/AbstractPayer.sol";
 import {IPayable} from "@reactive/interfaces/IPayable.sol";
-import {GuardedVault} from "../src/GuardedVault.sol";
+import {GuardedVault} from "../contract/GuardedVault.sol";
 
 contract RejectingReceiver {
     receive() external payable {

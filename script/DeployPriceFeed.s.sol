@@ -2,7 +2,7 @@
 pragma solidity ^0.8.29;
 
 import {Script, console} from "forge-std/Script.sol";
-import {PriceFeed} from "../src/PriceFeed.sol";
+import {PriceFeed} from "../contract/PriceFeed.sol";
 
 contract DeployPriceFeed is Script {
     function run() external returns (PriceFeed feed) {
